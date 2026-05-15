@@ -3,149 +3,112 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kuromi Birthday Surprise! 😈💖</title>
+    <title>Kuromi Quest for Aqila 😈</title>
     <style>
-        body {
-            /* Warna latar belakang ungu gelap khas Kuromi */
-            background-color: #2b114d;
-            font-family: 'Courier New', Courier, monospace; /* Gaya font kode */
-            color: #d8b6ff; /* Warna teks ungu muda */
-            text-align: center;
-            overflow: hidden;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-        }
-
-        /* Ikon Kuromi di bagian atas */
-        .kuromi-header {
-            width: 100px;
-            margin-bottom: 20px;
-        }
-
-        h1 {
-            color: #ff8dfd; /* Pink cerah Kuromi */
-            text-shadow: 2px 2px 5px #000;
-        }
-
-        /* Tombol "Jangan Diklik" bertema */
-        #tombol-lucu {
-            padding: 15px 30px;
-            font-size: 20px;
-            font-weight: bold;
-            background-color: #ff48b0; /* Pink fuchsia */
-            color: black;
-            border: 2px solid #ff8dfd;
-            border-radius: 50px;
-            cursor: pointer;
-            position: absolute;
-            transition: 0.1s;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
-        }
-
-        /* Gaya Balon Kuromi yang melayang */
-        .balloon {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(#2b114d, #3c1e6e); /* Gradasi ungu */
-            border-radius: 50%;
-            position: absolute;
-            bottom: -50px;
-            animation: moveUp linear forwards;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.4);
-        }
-
-        /* Tambahkan tengkorak kecil di dalam balon */
-        .balloon::after {
-            content: "💀";
-            font-size: 20px;
-            opacity: 0.5;
-        }
-
-        @keyframes moveUp {
-            to {
-                transform: translateY(-120vh);
-            }
-        }
-
-        .hasil-kejutan {
-            display: none;
-            z-index: 10;
-        }
-
-        .poto-adik {
-            width: 250px;
-            border: 8px solid #ff8dfd; /* Bingkai pink */
-            border-radius: 20px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.8);
-            margin-top: 20px;
-        }
+        :root { --pink: #ff8dfd; --dark: #2b114d; --fuchsia: #ff48b0; --purple: #9d50bb; }
+        body { background-color: var(--dark); color: white; font-family: 'Arial', sans-serif; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+        .container { width: 90%; max-width: 400px; background: rgba(0,0,0,0.3); padding: 25px; border-radius: 25px; border: 3px solid var(--pink); text-align: center; position: relative; box-shadow: 0 0 30px var(--fuchsia); z-index: 10; }
+        .stage { display: none; animation: slide 0.4s ease-out; }
+        .active { display: block; }
+        @keyframes slide { from {opacity: 0; transform: scale(0.8);} to {opacity: 1; transform: scale(1);} }
+        input { padding: 12px; border-radius: 10px; border: 2px solid var(--pink); width: 80%; margin-bottom: 10px; background: #3c1e6e; color: white; text-align: center; font-size: 16px; }
+        button { background: var(--fuchsia); color: white; border: none; padding: 12px 25px; border-radius: 50px; cursor: pointer; font-weight: bold; margin-top: 15px; box-shadow: 0 4px 0 #b02476; font-size: 16px; }
+        button:active { transform: translateY(4px); box-shadow: none; }
+        img { width: 100%; border-radius: 15px; margin: 10px 0; border: 2px solid var(--pink); }
+        .sticker { width: 100px; border: none !important; }
+        #btnLari { position: absolute; transition: 0.1s; z-index: 100; left: 50%; transform: translateX(-50%); }
     </style>
 </head>
 <body>
 
-    <img src="https://via.placeholder.com/100/ff48b0/000000?text=%F0%9F%98%88" alt="Kuromi Icon" class="kuromi-header">
-    
-    <h1 id="judul">Peringatan Kuromi! 😈</h1>
-    <p>Ada tantangan di bawah...</p>
-
-    <div id="kejutan-area" class="hasil-kejutan">
-        <h2>SELAMAT ULANG TAHUN! 🎉💖</h2>
-        <img src="https://via.placeholder.com/250/ff8dfd/333333?text=HBD+Adik!+%F0%9F%A6%8B" alt="Foto Ultah" class="poto-adik">
+<div class="container">
+    <div id="s1" class="stage active">
+        <img src="https://media.tenor.com/97_v8M7m07gAAAAi/kuromi-sanrio.gif" class="sticker">
+        <h2>LEVEL 1</h2>
+        <p>Hanya yang tahu "Kebenaran" yang bisa lewat! 🤫</p>
+        <input type="text" id="inputPass" placeholder="Tebak passwordnya...">
+        <br><button onclick="cekPass()">BUKA KADO</button>
     </div>
 
-    <button id="tombol-lucu">Coba Klik!</button>
+    <div id="s2" class="stage">
+        <img src="https://media.tenor.com/t7m42vXv_90AAAAi/kuromi-dance.gif" class="sticker">
+        <h2>LEVEL 2</h2>
+        <p>Aqila sekarang umur berapa nih? 🤔</p>
+        <input type="number" id="inputUmur" placeholder="Umur Aqila...">
+        <br><button onclick="cekUmur()">LANJUT</button>
+    </div>
 
-    <audio id="musik-ultah" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+    <div id="s3" class="stage">
+        <h2>LEVEL 3</h2>
+        <p>Tangkap tombol ini kalau mau kejutan! 😜</p>
+        <div style="height: 180px;"></div>
+        <button id="btnLari">KLIK AKU!</button>
+    </div>
 
-    <script>
-        const tombol = document.getElementById('tombol-lucu');
-        const judul = document.getElementById('judul');
-        const kejutanArea = document.getElementById('kejutan-area');
-        const musik = document.getElementById('musik-ultah');
+    <div id="s4" class="stage">
+        <img src="https://media.tenor.com/8pA_E6Y_P_8AAAAi/kuromi-cheeky.gif" class="sticker" style="width:150px;">
+        <h2>LEVEL 4</h2>
+        <p>Ketik namamu pelan-pelan...</p>
+        <input type="text" id="inputNama" placeholder="Siapa namamu?">
+        <br><button onclick="cekNama()">KONFIRMASI</button>
+    </div>
 
-        // GAME: Tombol menghindar
-        tombol.addEventListener('mouseover', function() {
-            // Logika agar tombol tidak bisa diklik dan berpindah posisi
-            const x = Math.random() * (window.innerWidth - tombol.clientWidth);
-            const y = Math.random() * (window.innerHeight - tombol.clientHeight);
-            tombol.style.left = x + 'px';
-            tombol.style.top = y + 'px';
-            judul.innerText = "Hehe! Gak bisa diklik kan? 😜";
-        });
+    <div id="s5" class="stage">
+        <img src="https://media.tenor.com/CAt3O5C_o98AAAAi/kuromi-birthday.gif" class="sticker" style="width:120px;">
+        <h2 style="color:var(--pink)">HAPPY BIRTHDAY AQILA! 🎉</h2>
+        <img id="view-f2" src="foto-aqila.jpg" onerror="this.src='https://media.tenor.com/6X9mY-yY9EAAAAAi/kuromi-heart.gif'" alt="Foto Aqila">
+        <p id="view-ucapan" style="font-size: 14px; line-height: 1.5;"></p>
+        <button onclick="location.reload()">ULANGI GAME 🔄</button>
+    </div>
+</div>
 
-        // Saat berhasil diklik (Kejutan)
-        tombol.addEventListener('click', function() {
-            judul.innerText = "YAY! KAMU BERHASIL! 💖✨";
-            tombol.style.display = 'none';
-            kejutanArea.style.display = 'block';
-            musik.play(); // Putar musik
-            
-            // Jalankan fungsi balon Kuromi
-            showKuromiSurprise();
-        });
+<audio id="musik-ultah" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+</audio>
 
-        // Fungsi balon Kuromi (dimodifikasi dari kode kamu)
-        function showKuromiSurprise() {
-            for(let i=0; i<40; i++) {
-                let balloon = document.createElement("div");
-                balloon.className = "balloon";
-                // Posisi horizontal acak
-                balloon.style.left = Math.random() * 100 + "vw";
-                // Warna acak tapi tetap di palet ungu/pink
-                balloon.style.backgroundColor = `hsl(${260 + Math.random() * 60}, 60%, ${50 + Math.random() * 20}%)`;
-                // Durasi animasi acak (kecepatan berbeda)
-                balloon.style.animationDuration = (Math.random() * 4 + 3) + "s";
-                
-                document.body.appendChild(balloon);
-            }
-        }
-    </script>
+<script>
+    // DATA UNTUK AQILA
+    const DATA = {
+        password: "karim ganteng",
+        umur: "12",
+        nama: "aqila",
+        ucapan: "Selamat ulang tahun yang ke-12, Aqila cantik! 💖 Semoga panjang umur, sehat selalu, makin pintar, dan jadi kebanggaan keluarga. I Love You! 😈✨"
+    };
+
+    function ganti(n) {
+        document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+        document.getElementById('s' + n).classList.add('active');
+    }
+
+    function cekPass() {
+        const val = document.getElementById('inputPass').value.toLowerCase();
+        if(val === DATA.password) {
+            document.getElementById('musik-ultah').play(); // Mulai musik saat berhasil masuk
+            ganti(2);
+        } else alert("Duh, masa lupa passwordnya? 😜");
+    }
+
+    function cekUmur() {
+        const val = document.getElementById('inputUmur').value;
+        if(val === DATA.umur) ganti(3);
+        else alert("Salah umur! Masa lupa umur sendiri 😂");
+    }
+
+    // Tombol Lari Level 3
+    const btn = document.getElementById('btnLari');
+    btn.addEventListener('mouseover', () => {
+        btn.style.left = Math.random() * 80 + "%";
+        btn.style.top = (Math.random() * 50 + 20) + "%";
+    });
+    btn.onclick = () => { alert("Oke, kamu lincah juga! 😈"); ganti(4); };
+
+    function cekNama() {
+        const val = document.getElementById('inputNama').value.toLowerCase();
+        if(val.includes(DATA.nama)) {
+            document.getElementById('view-ucapan').innerText = DATA.ucapan;
+            ganti(5);
+        } else alert("Salah ketik nama tuh! Coba lagi..");
+    }
+</script>
 </body>
 </html>
