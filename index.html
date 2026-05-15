@@ -3,111 +3,152 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kuromi Quest for Aqila 😈</title>
+    <title>Kuromi Birthday Adventure for Aqila 😈💖</title>
     <style>
-        :root { --pink: #ff8dfd; --dark: #2b114d; --fuchsia: #ff48b0; --purple: #9d50bb; }
-        body { background-color: var(--dark); color: white; font-family: 'Arial', sans-serif; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
-        .container { width: 90%; max-width: 400px; background: rgba(0,0,0,0.3); padding: 25px; border-radius: 25px; border: 3px solid var(--pink); text-align: center; position: relative; box-shadow: 0 0 30px var(--fuchsia); z-index: 10; }
-        .stage { display: none; animation: slide 0.4s ease-out; }
+        :root { --pink: #ff8dfd; --dark: #2b114d; --fuchsia: #ff48b0; }
+        body { background-color: var(--dark); color: white; font-family: 'Comic Sans MS', sans-serif; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; }
+        .container { width: 90%; max-width: 400px; background: rgba(255,255,255,0.1); padding: 25px; border-radius: 25px; border: 3px solid var(--pink); text-align: center; position: relative; box-shadow: 0 0 30px var(--fuchsia); }
+        .stage { display: none; animation: pop 0.4s ease; }
         .active { display: block; }
-        @keyframes slide { from {opacity: 0; transform: scale(0.8);} to {opacity: 1; transform: scale(1);} }
-        input { padding: 12px; border-radius: 10px; border: 2px solid var(--pink); width: 80%; margin-bottom: 10px; background: #3c1e6e; color: white; text-align: center; font-size: 16px; }
-        button { background: var(--fuchsia); color: white; border: none; padding: 12px 25px; border-radius: 50px; cursor: pointer; font-weight: bold; margin-top: 15px; box-shadow: 0 4px 0 #b02476; font-size: 16px; }
-        button:active { transform: translateY(4px); box-shadow: none; }
-        img { width: 100%; border-radius: 15px; margin: 10px 0; border: 2px solid var(--pink); }
-        .sticker { width: 100px; border: none !important; }
-        #btnLari { position: absolute; transition: 0.1s; z-index: 100; left: 50%; transform: translateX(-50%); }
+        @keyframes pop { from {transform: scale(0.5); opacity: 0;} to {transform: scale(1); opacity: 1;} }
+        input { padding: 12px; border-radius: 10px; border: 2px solid var(--pink); width: 80%; margin: 10px 0; background: #3c1e6e; color: white; text-align: center; }
+        button { background: var(--fuchsia); color: white; border: none; padding: 12px 25px; border-radius: 50px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        img.kuromi { width: 120px; border: none; margin-bottom: 10px; }
+        img.poto { width: 100%; border-radius: 15px; border: 2px solid var(--pink); margin: 10px 0; }
+        .pesan-kakak { font-style: italic; color: #ff8dfd; font-size: 14px; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 10px; margin-top: 10px; }
+        #btnLari { position: absolute; z-index: 100; }
     </style>
 </head>
 <body>
 
 <div class="container">
     <div id="s1" class="stage active">
-        <img src="https://media.tenor.com/97_v8M7m07gAAAAi/kuromi-sanrio.gif" class="sticker">
+        <img src="https://media.tenor.com/97_v8M7m07gAAAAi/kuromi-sanrio.gif" class="kuromi">
         <h2>LEVEL 1</h2>
-        <p>Hanya yang tahu "Kebenaran" yang bisa lewat! 🤫</p>
-        <input type="text" id="inputPass" placeholder="Tebak passwordnya...">
-        <br><button onclick="cekPass()">BUKA KADO</button>
+        <p>Passwordnya apa? Kata kuncinya: Kakak paling ganteng sedunia 😎</p>
+        <input type="text" id="passInput">
+        <button onclick="cekS1()">LANJUT!</button>
     </div>
 
     <div id="s2" class="stage">
-        <img src="https://media.tenor.com/t7m42vXv_90AAAAi/kuromi-dance.gif" class="sticker">
+        <img src="https://media.tenor.com/t7m42vXv_90AAAAi/kuromi-dance.gif" class="kuromi">
         <h2>LEVEL 2</h2>
-        <p>Aqila sekarang umur berapa nih? 🤔</p>
-        <input type="number" id="inputUmur" placeholder="Umur Aqila...">
-        <br><button onclick="cekUmur()">LANJUT</button>
+        <p>Umur adik kesayangan Kakak sekarang berapa?</p>
+        <input type="number" id="umurInput">
+        <button onclick="cekS2()">OKE!</button>
+        <div class="pesan-kakak">"Tumbuh jadi anak hebat ya, Dek!"</div>
     </div>
 
     <div id="s3" class="stage">
+        <img src="https://media.tenor.com/CAt3O5C_o98AAAAi/kuromi-birthday.gif" class="kuromi">
         <h2>LEVEL 3</h2>
-        <p>Tangkap tombol ini kalau mau kejutan! 😜</p>
-        <div style="height: 180px;"></div>
-        <button id="btnLari">KLIK AKU!</button>
+        <p>Tangkap tombolnya kalau mau kado! 😈</p>
+        <div style="height: 150px;"></div>
+        <button id="btnLari">KLIK AKU</button>
     </div>
 
     <div id="s4" class="stage">
-        <img src="https://media.tenor.com/8pA_E6Y_P_8AAAAi/kuromi-cheeky.gif" class="sticker" style="width:150px;">
+        <img src="https://media.tenor.com/8pA_E6Y_P_8AAAAi/kuromi-cheeky.gif" class="kuromi">
         <h2>LEVEL 4</h2>
-        <p>Ketik namamu pelan-pelan...</p>
-        <input type="text" id="inputNama" placeholder="Siapa namamu?">
-        <br><button onclick="cekNama()">KONFIRMASI</button>
+        <p>Apa makanan favorit kita kalau lagi berdua?</p>
+        <input type="text" id="makanInput">
+        <button onclick="cekS4()">TEBAK</button>
+        <div class="pesan-kakak">"Nanti kita makan enak bareng lagi ya!"</div>
     </div>
 
     <div id="s5" class="stage">
-        <img src="https://media.tenor.com/CAt3O5C_o98AAAAi/kuromi-birthday.gif" class="sticker" style="width:120px;">
-        <h2 style="color:var(--pink)">HAPPY BIRTHDAY AQILA! 🎉</h2>
-        <img id="view-f2" src="foto-aqila.jpg" onerror="this.src='https://media.tenor.com/6X9mY-yY9EAAAAAi/kuromi-heart.gif'" alt="Foto Aqila">
-        <p id="view-ucapan" style="font-size: 14px; line-height: 1.5;"></p>
-        <button onclick="location.reload()">ULANGI GAME 🔄</button>
+        <h2>LEVEL 5: CIE MASUK!</h2>
+        <img src="foto1.jpg" class="poto" onerror="this.src='https://media.tenor.com/6X9mY-yY9EAAAAAi/kuromi-heart.gif'">
+        <p>Tuh foto adik siapa nih yang paling lucu? 😂</p>
+        <button onclick="ganti(6)">LANJUT LEVEL 6</button>
+    </div>
+
+    <div id="s6" class="stage">
+        <img src="https://media.tenor.com/7W_mD0X3G1AAAAAi/kuromi-sanrio.gif" class="kuromi">
+        <h2>LEVEL 6</h2>
+        <p>Siapa nama kakakmu yang paling keren? (Huruf kecil semua)</p>
+        <input type="text" id="namaKInput">
+        <button onclick="cekS6()">GAS</button>
+    </div>
+
+    <div id="s7" class="stage">
+        <h2>LEVEL 7: MATEMATIKA</h2>
+        <p>6 + 6 berapa Dek? Gampang kan?</p>
+        <input type="number" id="mathInput">
+        <button onclick="cekS7()">JAWAB</button>
+        <div class="pesan-kakak">"Adik Kakak harus pintar!"</div>
+    </div>
+
+    <div id="s8" class="stage">
+        <h2>LEVEL 8</h2>
+        <img src="foto2.jpg" class="poto" onerror="this.src='https://media.tenor.com/o6_M-f7m9aAAAAAi/kuromi.gif'">
+        <p>Sehat selalu ya Aqila sayang.. ❤️</p>
+        <button onclick="ganti(9)">LANJUT LAGI</button>
+    </div>
+
+    <div id="s9" class="stage">
+        <h2>LEVEL 9</h2>
+        <p>Klik tombol ini 10 kali untuk buka hadiah terakhir!</p>
+        <button onclick="hitungKlik()" id="btnKlik">Klik: 0</button>
+    </div>
+
+    <div id="s10" class="stage">
+        <img src="https://media.tenor.com/8a6-HofH_FAAAAAi/kuromi-baku.gif" class="kuromi">
+        <h1 style="color:var(--pink)">HAPPY BIRTHDAY AQILA! 🎉</h1>
+        <img src="foto3.jpg" class="poto" onerror="this.src='https://media.tenor.com/S-K2F92X8YAAAAAi/kuromi-hug.gif'">
+        <p>Selamat ulang tahun yang ke-12! Tetap jadi adik yang baik dan ceria ya. Kakak Karim sayang Aqila selalu! 💖😈</p>
+        <button onclick="location.reload()">MAIN LAGI? 🔄</button>
     </div>
 </div>
 
-<audio id="musik-ultah" loop>
-    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+<audio id="musik" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3" type="audio/mpeg">
 </audio>
 
 <script>
-    // DATA UNTUK AQILA
-    const DATA = {
-        password: "karim ganteng",
-        umur: "12",
-        nama: "aqila",
-        ucapan: "Selamat ulang tahun yang ke-12, Aqila cantik! 💖 Semoga panjang umur, sehat selalu, makin pintar, dan jadi kebanggaan keluarga. I Love You! 😈✨"
-    };
+    let k = 0;
+    const musik = document.getElementById('musik');
 
     function ganti(n) {
         document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
-        document.getElementById('s' + n).classList.add('active');
+        document.getElementById('s'+n).classList.add('active');
     }
 
-    function cekPass() {
-        const val = document.getElementById('inputPass').value.toLowerCase();
-        if(val === DATA.password) {
-            document.getElementById('musik-ultah').play(); // Mulai musik saat berhasil masuk
+    function cekS1() {
+        if(document.getElementById('passInput').value.toLowerCase() === "karim ganteng") {
+            musik.play();
             ganti(2);
-        } else alert("Duh, masa lupa passwordnya? 😜");
+        } else alert("Masa salah passwordnya? Cobain: karim ganteng");
     }
 
-    function cekUmur() {
-        const val = document.getElementById('inputUmur').value;
-        if(val === DATA.umur) ganti(3);
-        else alert("Salah umur! Masa lupa umur sendiri 😂");
+    function cekS2() {
+        if(document.getElementById('umurInput').value === "12") ganti(3);
+        else alert("Umur kamu berapa hayo? Ingat-ingat!");
     }
 
-    // Tombol Lari Level 3
-    const btn = document.getElementById('btnLari');
-    btn.addEventListener('mouseover', () => {
-        btn.style.left = Math.random() * 80 + "%";
-        btn.style.top = (Math.random() * 50 + 20) + "%";
-    });
-    btn.onclick = () => { alert("Oke, kamu lincah juga! 😈"); ganti(4); };
+    const bl = document.getElementById('btnLari');
+    bl.onmouseover = () => {
+        bl.style.left = Math.random()*80+"%";
+        bl.style.top = Math.random()*70+"%";
+    };
+    bl.onclick = () => ganti(4);
 
-    function cekNama() {
-        const val = document.getElementById('inputNama').value.toLowerCase();
-        if(val.includes(DATA.nama)) {
-            document.getElementById('view-ucapan').innerText = DATA.ucapan;
-            ganti(5);
-        } else alert("Salah ketik nama tuh! Coba lagi..");
+    function cekS4() { ganti(5); } // Lewati saja kalau malas isi
+
+    function cekS6() {
+        if(document.getElementById('namaKInput').value.toLowerCase().includes("karim")) ganti(7);
+        else alert("Nama Kakak siapa?");
+    }
+
+    function cekS7() {
+        if(document.getElementById('mathInput').value === "12") ganti(8);
+        else alert("Masa gitu aja salah? 😂");
+    }
+
+    function hitungKlik() {
+        k++;
+        document.getElementById('btnKlik').innerText = "Klik: " + k;
+        if(k >= 10) ganti(10);
     }
 </script>
 </body>
